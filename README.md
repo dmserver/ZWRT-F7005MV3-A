@@ -16,17 +16,15 @@
 | 项目 | 上游 | 本仓库 |
 |---|---|---|
 | 机型 | 15 台可选，默认 4 台 | **只留 SG350H + F7005MV3** |
-| 内网穿透 | EasyTier、ZeroTier、Lucky、Lumen | **四个全部不编** |
-| 主题 | Maofan（默认）、Vantage | **与上游一致，全部保留** |
+| 内网穿透 | EasyTier、ZeroTier、Lucky、Lumen | **四件套全部编入** |
+| 主题 | Maofan（默认）、Vantage | **两个全部不编**，用上游自带 `luci-theme-design` |
 | 其余插件 | — | 与原清单一致 |
 
 具体的清单差异：
 
-- 移除 `easytier`、`luci-app-easytier`（连带 `feeds.extra.conf` 里的 easytier feed）
-- 移除 `zerotier`、`luci-app-zerotier`
-- 移除 `lucky`、`luci-app-lucky`（`packages.extra.conf` 里的两条源码）
-- 移除 `luci-app-lumen`
-- 主题全部保留：`luci-theme-maofan`（默认）、`luci-app-maofan`、`maofan-data`、`maofan-stun`、`luci-theme-vantage`、`luci-app-vantage`
+- 内网穿透保留并全部启用：`easytier` + `luci-app-easytier`（额外 feed）、`zerotier` + `luci-app-zerotier`、`lucky` + `luci-app-lucky`（`packages.extra.conf` 源码）、`luci-app-lumen`
+- 移除 `luci-theme-maofan`、`luci-app-maofan`、`maofan-data`、`maofan-stun`
+- 移除 `luci-theme-vantage`、`luci-app-vantage`（`packages.extra.conf` 里两条主题源码也一并删掉）
 
 保留并启用的额外包：`luci-app-zte-iptv`、`zte-iptv-omcproxy`、`zte-iptv-msd`、`luci-app-prism`、`luci-app-ttyd`，加上机型默认的 `luci-app-zte-pon`、`luci-app-zte-sqm`、`npu-qos`、`sqm-npu-policy`、`zte-pon-tools`、`zte-core` 等。
 
@@ -38,8 +36,8 @@
 .
 ├── .github/workflows/build-firmware.yml   # 唯一的构建流程
 ├── plugins.conf                            # 插件清单（会被拷进源码树）
-├── packages.extra.conf                     # 外部插件来源（当前为空模板）
-├── feeds.extra.conf                        # 额外 feed（当前为空模板）
+├── packages.extra.conf                     # 外部插件来源（Lucky 两条）
+├── feeds.extra.conf                        # 额外 feed（easytier）
 ├── files/etc/config/luci                   # 覆盖到固件：默认 design 主题
 └── README.md
 ```
@@ -115,9 +113,15 @@
 
 ## 主题说明
 
-主题与上游一致：**Maofan 为默认**（`files/etc/config/luci` 里 `mediaurlbase` 指向 `/luci-static/maofan`），Vantage 同时编入，可在 LuCI「系统 → 界面」里随时切换，Design / Bootstrap 是机型自带的两套兜底主题。
+两份第三方主题去掉后，固件用上游自带的 **design**（`package/fxfall/luci-theme-design`，机型默认包里就有），`bootstrap` 作备用。`files/etc/config/luci` 里已把 `mediaurlbase`、`luci.themes` 指向 design，不再引用 maofan。
 
-Maofan 全套（主题 + 仪表盘 + `maofan-data` + `maofan-stun`）和 Vantage 两件套的源码都从 `packages.extra.conf` 实时拉取，不占用仓库空间。
+如果你现在跑的是 Maofan 版本、刷本固件时勾了「保留配置」：新固件首次启动时，`30_luci-theme-design` 这个 uci-defaults 会把 `luci.main.mediaurlbase` 重设回 design，页面不会白屏。万一真遇到白屏，SSH 进去执行：
+
+```sh
+uci set luci.main.mediaurlbase=/luci-static/design && uci commit luci && /etc/init.d/uhttpd restart
+```
+
+内网穿透四件套（EasyTier / ZeroTier / Lucky / Lumen）全部编入，开箱即用；不需要的话在 `plugins.conf` 里给对应行加 `-` 前缀再编一次即可。
 
 ---
 

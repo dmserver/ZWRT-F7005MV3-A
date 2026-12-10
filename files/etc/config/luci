@@ -1,6 +1,6 @@
 config core main
 	option lang auto
-	option mediaurlbase /luci-static/maofan
+	option mediaurlbase /luci-static/design
 	option resourcebase /luci-static/resources
 	option ubuspath /ubus/
 
@@ -23,7 +23,8 @@ config internal ccache
 	option enable 1
 
 config internal themes
-	option Maofan /luci-static/maofan
+	option Design /luci-static/design
+	option Bootstrap /luci-static/bootstrap
 
 config internal apply
 	option rollback 90
