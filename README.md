@@ -16,13 +16,14 @@
 | 项目 | 上游 | 本仓库 |
 |---|---|---|
 | 机型 | 15 台可选，默认 4 台 | **只留 SG350H + F7005MV3** |
-| 内网穿透 | EasyTier、ZeroTier、Lucky、Lumen | **四件套全部编入** |
+| 内网穿透 | EasyTier、ZeroTier、Lucky、Lumen | **只编 EasyTier + Lumen** |
 | 主题 | Maofan（默认）、Vantage | **两个全部不编**，用上游自带 `luci-theme-design` |
 | 其余插件 | — | 与原清单一致 |
 
 具体的清单差异：
 
-- 内网穿透保留并全部启用：`easytier` + `luci-app-easytier`（额外 feed）、`zerotier` + `luci-app-zerotier`、`lucky` + `luci-app-lucky`（`packages.extra.conf` 源码）、`luci-app-lumen`
+- 内网穿透保留 `easytier` + `luci-app-easytier`（额外 feed）和 `luci-app-lumen`
+- 不编 `zerotier`、`luci-app-zerotier`、`lucky`、`luci-app-lucky`（与原仓库一致，`packages.extra.conf` 里 Lucky 的源码也一并删掉）
 - 移除 `luci-theme-maofan`、`luci-app-maofan`、`maofan-data`、`maofan-stun`
 - 移除 `luci-theme-vantage`、`luci-app-vantage`（`packages.extra.conf` 里两条主题源码也一并删掉）
 
@@ -36,7 +37,7 @@
 .
 ├── .github/workflows/build-firmware.yml   # 唯一的构建流程
 ├── plugins.conf                            # 插件清单（会被拷进源码树）
-├── packages.extra.conf                     # 外部插件来源（Lucky 两条）
+├── packages.extra.conf                     # 外部插件来源（当前为空模板）
 ├── feeds.extra.conf                        # 额外 feed（easytier）
 ├── files/etc/config/luci                   # 覆盖到固件：默认 design 主题
 └── README.md
@@ -121,7 +122,7 @@
 uci set luci.main.mediaurlbase=/luci-static/design && uci commit luci && /etc/init.d/uhttpd restart
 ```
 
-内网穿透四件套（EasyTier / ZeroTier / Lucky / Lumen）全部编入，开箱即用；不需要的话在 `plugins.conf` 里给对应行加 `-` 前缀再编一次即可。
+内网穿透只编 EasyTier 与 Lumen；ZeroTier、Lucky 不编，需要时把 `plugins.conf` 里对应两行的 `#` 去掉（Lucky 还要在 `packages.extra.conf` 补回源码）再编一次即可。
 
 ---
 
