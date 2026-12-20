@@ -16,16 +16,10 @@
 | 项目 | 上游 | 本仓库 |
 |---|---|---|
 | 机型 | 15 台可选，默认 4 台 | **只留 SG350H + F7005MV3** |
-| 内网穿透 | EasyTier、ZeroTier、Lucky、Lumen | **只编 EasyTier + Lumen** |
-| 主题 | Maofan（默认）、Vantage | **两个全部不编**，用上游自带 `luci-theme-design` |
+| 内网穿透 | EasyTier、ZeroTier、Lucky、Lumen | **只留Lumen** |
+| 主题 | Maofan（默认）、Vantage | 用上游自带 `luci-theme-design` |
+| 新增 | 类型 | `KMS` `rndis` `dufs 文件服务` `smartdns` `adguardhome` `openclash` `upnp` `diskman 磁盘分区管理` |
 | 其余插件 | — | 与原清单一致 |
-
-具体的清单差异：
-
-- 内网穿透保留 `easytier` + `luci-app-easytier`（额外 feed）和 `luci-app-lumen`
-- 不编 `zerotier`、`luci-app-zerotier`、`lucky`、`luci-app-lucky`（与原仓库一致，`packages.extra.conf` 里 Lucky 的源码也一并删掉）
-- 移除 `luci-theme-maofan`、`luci-app-maofan`、`maofan-data`、`maofan-stun`
-- 移除 `luci-theme-vantage`、`luci-app-vantage`（`packages.extra.conf` 里两条主题源码也一并删掉）
 
 保留并启用的额外包：`luci-app-zte-iptv`、`zte-iptv-omcproxy`、`zte-iptv-msd`、`luci-app-prism`、`luci-app-ttyd`，加上机型默认的 `luci-app-zte-pon`、`luci-app-zte-sqm`、`npu-qos`、`sqm-npu-policy`、`zte-pon-tools`、`zte-core` 等。
 
