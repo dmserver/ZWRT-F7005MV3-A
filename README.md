@@ -18,10 +18,11 @@
 | 机型 | 15 台可选，默认 4 台 | **只留 SG350H + F7005MV3** |
 | 内网穿透 | EasyTier、ZeroTier、Lucky、Lumen | **只留Lumen** |
 | 主题 | Maofan（默认）、Vantage | 用上游自带 `luci-theme-design` |
-| 新增 | 类型 | `KMS` `rndis` `dufs 文件服务` `smartdns` `adguardhome` `openclash` `upnp` `diskman 磁盘分区管理` |
+| 新增 | - | `KMS` `rndis` `dufs 文件服务` `smartdns` `adguardhome` `openclash` `upnp` `diskman 磁盘分区管理` |
+| 去除 | - | `ttyd` |
 | 其余插件 | — | 与原清单一致 |
 
-保留并启用的额外包：`luci-app-zte-iptv`、`zte-iptv-omcproxy`、`zte-iptv-msd`、`luci-app-prism`、`luci-app-ttyd`，加上机型默认的 `luci-app-zte-pon`、`luci-app-zte-sqm`、`npu-qos`、`sqm-npu-policy`、`zte-pon-tools`、`zte-core` 等。
+保留并启用的额外包：`luci-app-zte-iptv`、`zte-iptv-omcproxy`、`zte-iptv-msd`、`luci-app-prism`，加上机型默认的 `luci-app-zte-pon`、`luci-app-zte-sqm`、`npu-qos`、`sqm-npu-policy`、`zte-pon-tools`、`zte-core` 等。
 
 ---
 
