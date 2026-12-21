@@ -18,7 +18,7 @@
 | 机型 | 15 台可选，默认 4 台 | **只留 SG350H + F7005MV3** |
 | 内网穿透 | EasyTier、ZeroTier、Lucky、Lumen | **只留Lumen** |
 | 主题 | Maofan（默认）、Vantage | 用上游自带 `luci-theme-design` |
-| 新增 | - | `KMS` `rndis` `dufs 文件服务` `smartdns` `adguardhome` `openclash` `upnp` `diskman 磁盘分区管理` |
+| 新增 | - | `KMS` `rndis` `dufs 文件服务` `smartdns` `adguardhome` `upnp` `diskman 磁盘分区管理` `CPU 调频` `一键释放内存` `WOL` `mesh` `NPU 行为审计` |
 | 去除 | - | `ttyd` |
 | 其余插件 | — | 与原清单一致 |
 
